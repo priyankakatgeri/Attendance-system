@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>College Attendance System</title>
+
+  <!-- ✅ Font Awesome Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>College Attendance Management System</h1>
+</header>
+
+<div class="container">
+
+  <!-- ✅ Sidebar -->
+  <aside class="sidebar">
+
+    <button onclick="showSection('attendance')">
+      <i class="fa-solid fa-chart-line"></i>
+      Dashboard
+    </button>
+
+    <button onclick="showSection('students')">
+      <i class="fa-solid fa-user-graduate"></i>
+      Students
+    </button>
+
+    <button onclick="showSection('subjects')">
+      <i class="fa-solid fa-book"></i>
+      Subjects
+    </button>
+
+    <button onclick="showSection('timetable')">
+      <i class="fa-solid fa-calendar-days"></i>
+      Timetable
+    </button>
+
+  </aside>
+
+  <!-- ✅ Main Content -->
+  <main class="content">
+
+    <!-- ✅ Dashboard Attendance -->
+    <section id="attendance" class="active">
+
+      <h2>Mark Attendance for Today</h2>
+
+      <div class="controls">
+        <select id="subjectSelect"></select>
+        <input type="date" id="todayDate">
+        <button onclick="loadAttendance()">Load Students</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student Name</th>
+            <th>Roll No</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceTable"></tbody>
+      </table>
+
+      <div class="summary">
+        <p>✅ Present: <span id="presentCount">0</span></p>
+        <p>❌ Absent: <span id="absentCount">0</span></p>
+      </div>
+
+      <button class="saveBtn" onclick="saveAttendance()">
+        Submit Attendance
+      </button>
+
+    </section>
+
+    <!-- ✅ Students Section -->
+    <section id="students">
+
+      <h2>Add Students</h2>
+
+      <input type="text" id="studentName" placeholder="Student Name">
+      <input type="text" id="rollNo" placeholder="Roll Number">
+
+      <button onclick="addStudent()">Add Student</button>
+
+      <h3>Student List</h3>
+      <ul id="studentList"></ul>
+
+    </section>
+
+    <!-- ✅ Subjects Section -->
+    <section id="subjects">
+
+      <h2>Add Subjects</h2>
+
+      <input type="text" id="subjectName" placeholder="Subject Name">
+      <button onclick="addSubject()">Add Subject</button>
+
+      <h3>Subject List</h3>
+      <ul id="subjectList"></ul>
+
+    </section>
+
+    <!-- ✅ Timetable Section -->
+    <section id="timetable">
+
+      <h2>Timetable Manager</h2>
+
+      <input type="text" id="timeSlot" placeholder="Time Slot (10:00 AM)">
+      <select id="timetableSubject"></select>
+
+      <button onclick="addTimetable()">Add Slot</button>
+
+      <h3>Today's Timetable</h3>
+      <ul id="timetableList"></ul>
+
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
